@@ -66,10 +66,8 @@ namespace AdventureGame
         {
             adventurer = new Adventurer();
 
-            // Load dungeon from file
             dungeon = DungeonLoader.Load("res/DungeonTemplate.txt");
 
-            // Extract special positions from the file
             string[] lines = File.ReadAllLines("res/DungeonTemplate.txt");
 
             int rows = int.Parse(lines[0]);
@@ -90,7 +88,6 @@ namespace AdventureGame
             grueRow = int.Parse(lines[10]);
             grueCol = int.Parse(lines[11]);
 
-           
             aRow = lampRow;
             aCol = lampCol;
 
@@ -153,7 +150,6 @@ namespace AdventureGame
         {
             Room r = dungeon[aRow, aCol];
 
-            // Darkness Grue mechanic
             if (!adventurer.HasLamp() && !r.IsLit() && input != lastDirection)
             {
                 Console.WriteLine("A Grue devours you in the darkness!");
@@ -162,7 +158,7 @@ namespace AdventureGame
             }
 
             switch (input)
-            { //moving in the dungeon
+            {
                 case var x when x == GO_NORTH: GoNorth(r); break;
                 case var x when x == GO_SOUTH: GoSouth(r); break;
                 case var x when x == GO_EAST: GoEast(r); break;
@@ -179,14 +175,16 @@ namespace AdventureGame
             if (!isAdventureAlive || hasPlayerQuit || hasPlayerWon)
                 return;
 
-            // Grue starts chasing after chest is opened
-            if (isChestOpen)
+            // One-time Grue awakening message
+            if (isChestOpen && !isGrueAwake)
+            {
                 isGrueAwake = true;
+                Console.WriteLine("You hear a terrifying roar... the Grue is awake and begins to hunt you!");
+            }
 
             if (isGrueAwake)
                 MoveGrue();
 
-            // Check if Grue caught the adventurer
             if (grueRow == aRow && grueCol == aCol)
             {
                 Console.WriteLine("The Grue catches you and devours you!");
@@ -194,7 +192,6 @@ namespace AdventureGame
                 return;
             }
 
-            // Win condition: chest opened and reach exit
             if (isChestOpen && aRow == exitRow && aCol == exitCol)
             {
                 Console.WriteLine("You escape the dungeon with the treasure!");
@@ -294,14 +291,12 @@ namespace AdventureGame
         }
 
         private void MoveGrue()
-        { 
-            Room r = dungeon[grueRow, grueCol]; //Grue's position 
+        {
+            Room r = dungeon[grueRow, grueCol];
 
-			//adventurers position relative to grue
             int dRow = aRow - grueRow;
             int dCol = aCol - grueCol;
 
-            // Prefer vertical movement if distance is greater to move closer to player more efficiently, otherwise horizontal. Grue will only move if it can move in that direction (no walls).
             if (Math.Abs(dRow) >= Math.Abs(dCol))
             {
                 if (dRow < 0 && r.HasNorth()) { grueRow--; return; }
@@ -316,7 +311,6 @@ namespace AdventureGame
                 if (dRow < 0 && r.HasNorth()) { grueRow--; return; }
                 if (dRow > 0 && r.HasSouth()) { grueRow++; return; }
             }
-			//if no condition is met, grue remains in the same position for that turn.
         }
     }
 }
