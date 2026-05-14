@@ -1,10 +1,9 @@
 ﻿namespace AdventureGame;
-
 public class Program
 {
-	public static void Main()
-	{
-		var game = new AdventureGame();
-		game.Start();
-	}
-}
+    public static void Main()
+    {
+        AdventureGame game = new AdventureGame();
+        game.Start();
+    }
+}   

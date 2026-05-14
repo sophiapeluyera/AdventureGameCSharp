@@ -1,15 +1,15 @@
-rows
-cols
-exitRow
-exitCol
-lampRow
-lampCol
-keyRow
-keyCol
-chestRow
-chestCol
-grueRow
-grueCol
+13
+22
+7
+11
+1
+3
+1
+4
+1
+5
+7
+1
 ######################
 # #   ################
 # # ##################
@@ -23,10 +23,28 @@ grueCol
 ######################
 ######################
 ######################
-1|Room description
-0|Room description
-0|Room description
-1|Room description
-0|Room description
-0|Room description
-1|Room description
+1|A dimly lit stone chamber.
+1|A pitch-black hallway with cold air.
+1|A narrow corridor with flickering torchlight.
+0|A dark room where you hear distant dripping.
+1|A quiet room with dust-covered floors.
+0|A shadowy passage that feels unsettling.
+1|A softly glowing chamber with mossy walls.
+0|A dark corner where the air feels heavy.
+1|A faintly lit room with cracked tiles.
+0|A silent, unlit hallway.
+1|A warm room illuminated by a single torch.
+0|A cold, dark tunnel.
+1|A room with faint glowing mushrooms.
+0|A pitch-black dead end.
+1|A softly lit chamber with carvings on the walls.
+0|A dark corridor echoing faint whispers.
+1|A room lit by a mysterious blue glow.
+0|A suffocatingly dark passage.
+1|A warm, torch-lit hallway.
+0|A room swallowed in total darkness.
+1|A chamber with ancient markings on the floor.
+0|A dark room filled with stale air.
+1|A softly glowing alcove.
+0|A narrow, unlit passageway.
+1|A room illuminated by faint magical light.
